@@ -1,0 +1,30 @@
+from enum import Enum
+
+
+class Provincia(Enum):
+    """IDs de las capitales en data2.csv."""
+
+    BUENOS_AIRES = "la_plata"
+    CATAMARCA = "san_fernando_del_valle_de_catamarca"
+    CHACO = "resistencia"
+    CHUBUT = "rawson_chubut"
+    CABA = "caba"
+    CORDOBA = "cordoba_capital"
+    CORRIENTES = "corrientes_capital"
+    ENTRE_RIOS = "parana"
+    FORMOSA = "formosa_capital"
+    JUJUY = "san_salvador_de_jujuy"
+    LA_PAMPA = "santa_rosa"
+    LA_RIOJA = "la_rioja_capital"
+    MENDOZA = "mendoza_capital"
+    MISIONES = "posadas"
+    NEUQUEN = "neuquen_capital"
+    RIO_NEGRO = "viedma"
+    SALTA = "salta_capital"
+    SAN_JUAN = "san_juan_capital"
+    SAN_LUIS = "san_luis_capital"
+    SANTA_CRUZ = "rio_gallegos"
+    SANTA_FE = "santa_fe_capital"
+    SANTIAGO_DEL_ESTERO = "santiago_del_estero_capital"
+    TIERRA_DEL_FUEGO = "ushuaia"
+    TUCUMAN = "san_miguel_de_tucuman"

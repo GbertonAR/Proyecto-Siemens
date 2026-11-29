@@ -10,3 +10,5 @@
     - `PanelCdTE`
     - `PanelPerovskita`
     - `PanelOPV`
+- Se agregaron dos `enum` los cuales contienen las `Provincias` y los `Meses` para estandarizacion.
+- Se agrego la clase `Territorio`, la cual nos permitira poder parsear la informacion del archivo `data2.csv` usando el enum de `Provincias` y `Meses`, los cuales pertenecen a la NASA y son de covertura nacional.
