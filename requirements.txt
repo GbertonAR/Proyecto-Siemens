@@ -1,6 +1,4 @@
 pandas
+math
 numpy
-scikit-learn
-matplotlib
-torch
 jupyterlab
