@@ -71,6 +71,32 @@ class PanelOPV(Panel):
     def __init__(self, eficiencia = 8, potencia_pico = 80, produccion_x_m2 = 0.3, factor_perdida = 0.82):
         super().__init__(eficiencia, potencia_pico, produccion_x_m2, factor_perdida)
 
+class Paneles_ResultadoEnergetico:
+    """
+    Clase para manejar mejor el resultado energetico (energia producida en un periodo)
+    """
+    def __init__(self, energia_kwh: float, dias: int):
+        self.energia_kwh = energia_kwh
+        self.dias = dias
+
+    def __str__(self):
+        return f"La energia producida por el panel es de {self.energia_kwh:.2f} kWh en {self.dias} dias."
+
+
+def calculadora_esa(horas_pico=5, potencia_w=500, cantidad_dias=1) -> Paneles_ResultadoEnergetico:
+    """
+    ESA = Energia Solar Automatica (función original del notebook, se mantiene por compatibilidad).
+    `horas_pico` es la cantidad de horas de sol a pleno por dia;
+    `potencia_w` de un panel solar es generalmente de 500 watts;
+    `cantidad_dias` es para calcular la energia de producción segun la cant de dias.
+    Ojo: es el cálculo ideal, NO aplica factor de pérdida. Para el cálculo real usar
+    `Calcular(horas_pico, dias, panel).por_paneles_instalados(cantidad)` (notebook).
+    """
+    potencia_kw = potencia_w / 1000  # pasar de W a kW
+    energia_kwh = potencia_kw * horas_pico * cantidad_dias
+    return Paneles_ResultadoEnergetico(energia_kwh, cantidad_dias)
+
+
 class Paneles:
     """Tipos de Paneles Solares"""
     MONOCRISTALINO = PanelMonocristalino()
