@@ -1,0 +1,18 @@
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales locales
+.venv/
+venv/
+
+# Copias automáticas de Jupyter
+.ipynb_checkpoints/
+
+# Configuración local de VS Code
+.vscode/
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
