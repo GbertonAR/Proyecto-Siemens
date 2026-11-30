@@ -22,7 +22,7 @@ class Panel:
         """
         return self.produccion_x_m2 * area_m2 * dias
 
-    def produccion_por_unidades(self, cantidad: int, horas_sol_pico: float) -> float:
+    def produccion_por_unidad_instalada(self, cantidad: int, horas_sol_pico: float) -> float:
         """
         Calcula los kWh diarios generados por N paneles usando su factor de pérdida
         """
@@ -33,7 +33,7 @@ class Panel:
         """
         Da la cantidad mínima de paneles para cubrir un consumo diario.
         """
-        energia_por_panel = self.produccion_por_unidades(1, horas_sol_pico)
+        energia_por_panel = self.produccion_por_unidad_instalada(1, horas_sol_pico)
         return math.ceil(consumo_diario_kwh / energia_por_panel) # Usamos `math.ceil` para redondear a su techo superior
 
 class PanelMonocristalino(Panel):
@@ -70,3 +70,13 @@ class PanelOPV(Panel):
     """
     def __init__(self, eficiencia = 8, potencia_pico = 80, produccion_x_m2 = 0.3, factor_perdida = 0.82):
         super().__init__(eficiencia, potencia_pico, produccion_x_m2, factor_perdida)
+
+class Paneles:
+    """Tipos de Paneles Solares"""
+    MONOCRISTALINO = PanelMonocristalino()
+    POLICRISTALINO = PanelPolicristalino()
+    CDTE = PanelCdTE()
+    PEROVSKITA = PanelPerovskita()
+    OPV = PanelOPV()
+
+    lista = [MONOCRISTALINO, POLICRISTALINO, CDTE, PEROVSKITA, OPV]
